@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HR Readiness Assessment — Artisan HR Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+
+/* ─────────────────────────────────────────────────────────
+   CRITICAL: html and body are transparent.
+   The black background is ONLY on .aa-wrap.
+   Nothing bleeds into the website above or below.
+───────────────────────────────────────────────────────── */
+html, body {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+}
+
+/* Every rule is namespaced under .aa-wrap so it cannot
+   affect any other element on the page.                 */
+
+.aa-wrap {
+  background: #0A0A0A;
+  color: #F2F2F2;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  display: block;
+}
+
+.aa-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 3.5rem 1.75rem 4.5rem;
+}
+
+/* ── HERO ── */
+.aa-hero {
+  background: #141414;
+  border: 2px solid #3D35C5;
+  border-radius: 2px;
+  padding: 3rem 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.aa-hero::before {
+  content: '';
+  position: absolute;
+  top: -90px; right: -90px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(61,53,197,0.15) 0%, transparent 68%);
+  pointer-events: none;
+}
+.aa-hero h1 {
+  font-family: 'EB Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #F2F2F2;
+  margin: 0 0 16px 0;
+  padding: 0;
+}
+.aa-hero h1 em {
+  font-style: italic;
+  color: #7B6FE8;
+}
+.aa-hero p {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  color: #ABABAB;
+  line-height: 1.75;
+  font-weight: 300;
+  margin: 0;
+  max-width: 520px;
+}
+.aa-corner {
+  position: absolute;
+  bottom: -2px; right: -2px;
+  width: 50px; height: 50px;
+  border-top: 2px solid #3D35C5;
+  border-left: 2px solid #3D35C5;
+  pointer-events: none;
+}
+
+/* ── PROGRESS ── */
+.aa-prog-wrap { margin-bottom: 2.5rem; }
+.aa-prog-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #5E5E66;
+  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.aa-prog-track {
+  height: 2px;
+  background: #1E1E1E;
+  border-radius: 2px;
+}
+.aa-prog-fill {
+  height: 2px;
+  background: #3D35C5;
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px rgba(61,53,197,0.55);
+}
+
+/* ── STEPS ── */
+.aa-step { display: none; }
+.aa-step.aa-active { display: block; animation: aa-up 0.3s ease; }
+@keyframes aa-up { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+.aa-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7B6FE8;
+  margin-bottom: 1.75rem;
+}
+.aa-section-tag::before {
+  content: '';
+  display: block;
+  width: 20px; height: 2px;
+  background: #3D35C5;
+  flex-shrink: 0;
+}
+
+/* ── FORM ── */
+.aa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 500px) { .aa-grid { grid-template-columns: 1fr; } }
+
+.aa-field label {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5E5E66;
+  margin-bottom: 7px;
+}
+.aa-field input,
+.aa-field select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #F2F2F2;
+  background: #181818;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.aa-field input::placeholder { color: #3E3E44; }
+.aa-field input:focus,
+.aa-field select:focus {
+  border-color: #3D35C5;
+  box-shadow: 0 0 0 3px rgba(61,53,197,0.16);
+}
+.aa-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235E5E66' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.aa-field select option { background: #1A1A1A; color: #F2F2F2; }
+
+/* ── QUESTIONS ── */
+.aa-q { margin-bottom: 2rem; }
+.aa-qnum {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7B6FE8;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.aa-qtext {
+  font-family: 'EB Garamond', serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: #F2F2F2;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.aa-opts { display: flex; flex-direction: column; gap: 9px; }
+.aa-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px;
+  cursor: pointer;
+  background: #141414;
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+.aa-opt:hover {
+  border-color: rgba(61,53,197,0.45);
+  background: #1E1E1E;
+}
+.aa-opt.aa-sel {
+  border-color: #3D35C5;
+  background: rgba(61,53,197,0.10);
+}
+.aa-opt input {
+  accent-color: #3D35C5;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.aa-opt-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #ABABAB;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.aa-opt.aa-sel .aa-opt-lbl { color: #F2F2F2; font-weight: 400; }
+
+/* ── DIVIDER ── */
+.aa-div { height: 1px; background: rgba(255,255,255,0.09); margin: 2rem 0; }
+
+/* ── NAV ── */
+.aa-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255,255,255,0.09);
+}
+.aa-btn {
+  padding: 13px 30px;
+  border-radius: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.aa-ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.09);
+  color: #5E5E66;
+}
+.aa-ghost:hover {
+  border-color: rgba(255,255,255,0.22);
+  color: #F2F2F2;
+}
+.aa-primary {
+  background: #3D35C5;
+  border: 1px solid #3D35C5;
+  color: #FFFFFF;
+}
+.aa-primary:hover { background: #3229A8; border-color: #3229A8; }
+
+/* ── SENDING ── */
+.aa-sending { text-align: center; padding: 5rem 1rem; }
+.aa-spinner {
+  width: 38px; height: 38px;
+  border: 2px solid #1E1E1E;
+  border-top-color: #3D35C5;
+  border-radius: 50%;
+  animation: aa-spin 0.8s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+@keyframes aa-spin { to { transform: rotate(360deg); } }
+.aa-sending p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #5E5E66;
+  font-weight: 300;
+}
+
+/* ── RESULTS ── */
+.aa-res-hero {
+  background: #141414;
+  border: 2px solid #3D35C5;
+  border-radius: 2px;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+.aa-res-hero h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  color: #F2F2F2;
+  margin: 0 0 8px 0;
+}
+.aa-res-hero p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #ABABAB;
+  font-weight: 300;
+  margin: 0;
+}
+.aa-res-card {
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.15s;
+}
+.aa-res-card:hover { border-color: rgba(61,53,197,0.45); }
+.aa-res-card h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #F2F2F2;
+  margin: 0 0 4px 0;
+}
+.aa-res-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #5E5E66;
+  line-height: 1.5;
+  margin: 0;
+}
+.aa-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.aa-red   { background: rgba(248,113,113,0.11); color: #F87171; border: 1px solid rgba(248,113,113,0.22); }
+.aa-amber { background: rgba(251,191,36,0.11);  color: #FBBF24; border: 1px solid rgba(251,191,36,0.22);  }
+.aa-green { background: rgba(52,211,153,0.11);  color: #34D399; border: 1px solid rgba(52,211,153,0.22);  }
+
+.aa-callout {
+  background: rgba(61,53,197,0.12);
+  border: 1px solid rgba(61,53,197,0.4);
+  border-left: 3px solid #3D35C5;
+  border-radius: 2px;
+  padding: 1.4rem 1.75rem;
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.aa-callout-icon {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  background: #3D35C5;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+.aa-callout h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #7B6FE8;
+  margin: 0 0 5px 0;
+}
+.aa-callout p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #ABABAB;
+  line-height: 1.65;
+  font-weight: 300;
+  margin: 0;
+}
+.aa-cta-wrap {
+  text-align: center;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255,255,255,0.09);
+}
+.aa-cta-wrap p {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #5E5E66;
+  margin: 0 0 16px 0;
+}
+.aa-cta-btn {
+  display: inline-block;
+  background: #3D35C5;
+  color: #FFFFFF;
+  padding: 15px 42px;
+  border-radius: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+}
+.aa-cta-btn:hover { background: #3229A8; transform: translateY(-1px); }
+
+.aa-ch-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5E5E66;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 9px;
+}
+.aa-ch-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #ABABAB;
+  line-height: 1.75;
+  margin-bottom: 1.75rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════╗
+     ║  BLACK SECTION — scoped entirely to .aa-wrap        ║
+     ║  html/body are transparent; no bleed above/below    ║
+     ╚══════════════════════════════════════════════════════╝ -->
+<div class="aa-wrap">
+<div class="aa-inner">
+
+  <!-- HERO -->
+  <div class="aa-hero">
+    <h1>Know Your <em>HR Readiness</em><br>Before It Costs You</h1>
+    <p>Answer 6 quick sections to pinpoint your biggest HR gaps — and get a personalised roadmap for where to focus first.</p>
+    <div class="aa-corner"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="aa-prog-wrap">
+    <div class="aa-prog-meta">
+      <span id="aa-step-lbl">Step 1 of 6</span>
+      <span id="aa-step-pct">17%</span>
+    </div>
+    <div class="aa-prog-track">
+      <div class="aa-prog-fill" id="aa-prog" style="width:17%"></div>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="aa-step aa-active" id="aa-s1">
+    <div class="aa-section-tag">About your company</div>
+    <div class="aa-grid">
+      <div class="aa-field"><label>Your name</label><input id="aa-name" type="text" placeholder="Jane Smith" /></div>
+      <div class="aa-field"><label>Company name</label><input id="aa-company" type="text" placeholder="Acme Inc." /></div>
+    </div>
+    <div class="aa-grid">
+      <div class="aa-field"><label>Email address</label><input id="aa-email" type="email" placeholder="jane@company.com" /></div>
+      <div class="aa-field"><label>Company size</label>
+        <select id="aa-size">
+          <option value="">Select...</option>
+          <option>1–10 employees</option><option>11–25 employees</option>
+          <option>26–50 employees</option><option>51–100 employees</option>
+          <option>101–250 employees</option><option>250+ employees</option>
+        </select>
+      </div>
+    </div>
+    <div class="aa-grid">
+      <div class="aa-field"><label>Industry</label>
+        <select id="aa-industry">
+          <option value="">Select...</option>
+          <option>Technology / SaaS</option><option>Healthcare</option>
+          <option>Professional Services</option><option>Retail / E-commerce</option>
+          <option>Finance / Fintech</option><option>Nonprofit</option>
+          <option>Manufacturing</option><option>Other</option>
+        </select>
+      </div>
+      <div class="aa-field"><label>Company stage</label>
+        <select id="aa-stage">
+          <option value="">Select...</option>
+          <option>Pre-revenue / Idea stage</option><option>Early stage startup (Seed)</option>
+          <option>Growth stage (Series A/B)</option><option>Established (5+ years)</option>
+          <option>Enterprise / Public</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="aa-step" id="aa-s2">
+    <div class="aa-section-tag">Compliance &amp; Legal foundations</div>
+    <div class="aa-q">
+      <div class="aa-qnum">01 —</div>
+      <div class="aa-qtext">Do you have up-to-date employee handbooks and documented HR policies?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="c1" value="No — nothing formal in place"/><span class="aa-opt-lbl">No — nothing formal in place</span></label>
+        <label class="aa-opt"><input type="radio" name="c1" value="Partial — some documents but outdated or incomplete"/><span class="aa-opt-lbl">Partial — some documents but outdated or incomplete</span></label>
+        <label class="aa-opt"><input type="radio" name="c1" value="Yes — documented and reviewed in the last year"/><span class="aa-opt-lbl">Yes — documented and reviewed in the last year</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">02 —</div>
+      <div class="aa-qtext">Are employees properly classified (employee vs. contractor) and documented?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="c2" value="Not sure — haven't formally reviewed this"/><span class="aa-opt-lbl">Not sure — haven't formally reviewed this</span></label>
+        <label class="aa-opt"><input type="radio" name="c2" value="Mostly — but there are some grey areas"/><span class="aa-opt-lbl">Mostly — but there are some grey areas</span></label>
+        <label class="aa-opt"><input type="radio" name="c2" value="Yes — all classifications reviewed and documented"/><span class="aa-opt-lbl">Yes — all classifications reviewed and documented</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">03 —</div>
+      <div class="aa-qtext">Have you conducted a compliance audit in the past 12 months?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="c3" value="No"/><span class="aa-opt-lbl">No</span></label>
+        <label class="aa-opt"><input type="radio" name="c3" value="Not formally — we handle issues as they arise"/><span class="aa-opt-lbl">Not formally — we handle issues as they arise</span></label>
+        <label class="aa-opt"><input type="radio" name="c3" value="Yes — we have a regular compliance review cadence"/><span class="aa-opt-lbl">Yes — we have a regular compliance review cadence</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="aa-step" id="aa-s3">
+    <div class="aa-section-tag">Hiring &amp; Onboarding</div>
+    <div class="aa-q">
+      <div class="aa-qnum">04 —</div>
+      <div class="aa-qtext">How would you describe your current hiring process?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="h1" value="Ad hoc — we hire when urgent and figure it out"/><span class="aa-opt-lbl">Ad hoc — we hire when urgent and figure it out</span></label>
+        <label class="aa-opt"><input type="radio" name="h1" value="Some structure but inconsistent across roles"/><span class="aa-opt-lbl">Some structure but inconsistent across roles</span></label>
+        <label class="aa-opt"><input type="radio" name="h1" value="Defined process with job descriptions, structured interviews, and scorecards"/><span class="aa-opt-lbl">Defined process with job descriptions, structured interviews, and scorecards</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">05 —</div>
+      <div class="aa-qtext">What does onboarding look like for new hires?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="h2" value="Minimal — they mostly figure it out themselves"/><span class="aa-opt-lbl">Minimal — they mostly figure it out themselves</span></label>
+        <label class="aa-opt"><input type="radio" name="h2" value="Basic orientation but no structured 30/60/90-day plan"/><span class="aa-opt-lbl">Basic orientation but no structured 30/60/90-day plan</span></label>
+        <label class="aa-opt"><input type="radio" name="h2" value="Structured onboarding with clear milestones and check-ins"/><span class="aa-opt-lbl">Structured onboarding with clear milestones and check-ins</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="aa-step" id="aa-s4">
+    <div class="aa-section-tag">Performance &amp; Development</div>
+    <div class="aa-q">
+      <div class="aa-qnum">06 —</div>
+      <div class="aa-qtext">How do you currently manage employee performance?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="p1" value="No formal process — feedback happens informally"/><span class="aa-opt-lbl">No formal process — feedback happens informally</span></label>
+        <label class="aa-opt"><input type="radio" name="p1" value="Annual reviews only"/><span class="aa-opt-lbl">Annual reviews only</span></label>
+        <label class="aa-opt"><input type="radio" name="p1" value="Regular 1:1s and structured review cycles"/><span class="aa-opt-lbl">Regular 1:1s and structured review cycles</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">07 —</div>
+      <div class="aa-qtext">Do employees have clear career growth paths or development plans?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="p2" value="No — it's unclear how people advance here"/><span class="aa-opt-lbl">No — it's unclear how people advance here</span></label>
+        <label class="aa-opt"><input type="radio" name="p2" value="Somewhat — for some roles but not consistently"/><span class="aa-opt-lbl">Somewhat — for some roles but not consistently</span></label>
+        <label class="aa-opt"><input type="radio" name="p2" value="Yes — defined levels, competencies, and development plans"/><span class="aa-opt-lbl">Yes — defined levels, competencies, and development plans</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="aa-step" id="aa-s5">
+    <div class="aa-section-tag">Culture &amp; Engagement</div>
+    <div class="aa-q">
+      <div class="aa-qnum">08 —</div>
+      <div class="aa-qtext">How would you describe employee morale and engagement right now?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="e1" value="Low — there are visible signs of disengagement or frustration"/><span class="aa-opt-lbl">Low — there are visible signs of disengagement or frustration</span></label>
+        <label class="aa-opt"><input type="radio" name="e1" value="Mixed — some people are engaged, others are not"/><span class="aa-opt-lbl">Mixed — some people are engaged, others are not</span></label>
+        <label class="aa-opt"><input type="radio" name="e1" value="Generally positive — team feels aligned and motivated"/><span class="aa-opt-lbl">Generally positive — team feels aligned and motivated</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">09 —</div>
+      <div class="aa-qtext">Is your company culture clearly defined and actively shaped by leadership?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="e2" value="No — culture has formed on its own without intention"/><span class="aa-opt-lbl">No — culture has formed on its own without intention</span></label>
+        <label class="aa-opt"><input type="radio" name="e2" value="Informally — values exist but aren't operationalized"/><span class="aa-opt-lbl">Informally — values exist but aren't operationalized</span></label>
+        <label class="aa-opt"><input type="radio" name="e2" value="Yes — values are clear, embedded, and modeled by leadership"/><span class="aa-opt-lbl">Yes — values are clear, embedded, and modeled by leadership</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="aa-step" id="aa-s6">
+    <div class="aa-section-tag">HR Systems &amp; Operations</div>
+    <div class="aa-q">
+      <div class="aa-qnum">10 —</div>
+      <div class="aa-qtext">What HR tools or systems do you currently use?</div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="radio" name="sy1" value="None — mostly spreadsheets or email"/><span class="aa-opt-lbl">None — mostly spreadsheets or email</span></label>
+        <label class="aa-opt"><input type="radio" name="sy1" value="Basic tools (payroll only, Google Sheets)"/><span class="aa-opt-lbl">Basic tools (payroll only, Google Sheets)</span></label>
+        <label class="aa-opt"><input type="radio" name="sy1" value="HRIS in place (e.g. Rippling, BambooHR, Gusto)"/><span class="aa-opt-lbl">HRIS in place (e.g. Rippling, BambooHR, Gusto)</span></label>
+      </div>
+    </div>
+    <div class="aa-q">
+      <div class="aa-qnum">11 —</div>
+      <div class="aa-qtext">What is your biggest HR challenge right now?
+        <span style="font-size:14px;color:#5E5E66;font-weight:300;font-family:'Inter',sans-serif;"> (select all that apply)</span>
+      </div>
+      <div class="aa-opts">
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Hiring the right people fast enough"/><span class="aa-opt-lbl">Hiring the right people fast enough</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Retaining top talent"/><span class="aa-opt-lbl">Retaining top talent</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Staying compliant with employment law"/><span class="aa-opt-lbl">Staying compliant with employment law</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Building a performance management process"/><span class="aa-opt-lbl">Building a performance management process</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Culture and team alignment"/><span class="aa-opt-lbl">Culture and team alignment</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Leadership development"/><span class="aa-opt-lbl">Leadership development</span></label>
+        <label class="aa-opt"><input type="checkbox" name="sy2" value="Not sure where to start"/><span class="aa-opt-lbl">Not sure where to start</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7: Results -->
+  <div class="aa-step" id="aa-s7">
+    <div class="aa-sending" id="aa-sending">
+      <div class="aa-spinner"></div>
+      <p>Analysing your responses and sending your report...</p>
+    </div>
+    <div id="aa-results" style="display:none">
+      <div class="aa-res-hero">
+        <h2>Your HR Snapshot</h2>
+        <p>Here's how your organisation scores across each HR area.</p>
+      </div>
+      <div id="aa-cards"></div>
+      <div class="aa-div"></div>
+      <div id="aa-challenges"></div>
+      <div class="aa-callout">
+        <div class="aa-callout-icon">✓</div>
+        <div>
+          <h3>Report Sent to Jewel</h3>
+          <p>A detailed discovery report with tailored talking points has been sent to jewel@artisanhrconsultancy.com. Jewel will be in touch shortly to walk through your results and next steps.</p>
+        </div>
+      </div>
+      <div class="aa-cta-wrap">
+        <p>Ready to get started?</p>
+        <a href="https://www.artisanhrconsultancy.com/#contact-us" class="aa-cta-btn">Book a Free 20-Minute Consult</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="aa-nav" id="aa-nav">
+    <button class="aa-btn aa-ghost" id="aa-back" onclick="aaBack()" style="visibility:hidden">← Back</button>
+    <button class="aa-btn aa-primary" id="aa-next" onclick="aaNext()">Next →</button>
+  </div>
+
+</div><!-- /aa-inner -->
+</div><!-- /aa-wrap -->
+
+<script>
+(function(){
+  emailjs.init({ publicKey: 'Wm0rWU4yaHWA4jfBL' });
+
+  var cur = 1, total = 6, ans = {};
+
+  function ui() {
+    var pct = Math.round((cur / (total + 1)) * 100);
+    document.getElementById('aa-prog').style.width = pct + '%';
+    document.getElementById('aa-step-pct').textContent = pct + '%';
+    document.getElementById('aa-step-lbl').textContent = cur <= total ? 'Step ' + cur + ' of ' + total : 'Complete';
+    document.getElementById('aa-back').style.visibility = cur > 1 && cur <= total ? 'visible' : 'hidden';
+    var nb = document.getElementById('aa-next');
+    if (cur === total) nb.textContent = 'Submit Assessment →';
+    else if (cur > total) document.getElementById('aa-nav').style.display = 'none';
+    else nb.textContent = 'Next →';
+  }
+
+  function collect() {
+    if (cur === 1) {
+      ans.name     = document.getElementById('aa-name').value.trim();
+      ans.company  = document.getElementById('aa-company').value.trim();
+      ans.email    = document.getElementById('aa-email').value.trim();
+      ans.size     = document.getElementById('aa-size').value;
+      ans.industry = document.getElementById('aa-industry').value;
+      ans.stage    = document.getElementById('aa-stage').value;
+    }
+    var qMap = { 2:['c1','c2','c3'], 3:['h1','h2'], 4:['p1','p2'], 5:['e1','e2'], 6:['sy1','sy2'] };
+    if (qMap[cur]) qMap[cur].forEach(function(n) {
+      var vals = Array.from(document.querySelectorAll('input[name="'+n+'"]')).filter(function(e){ return e.checked; }).map(function(e){ return e.value; });
+      if (vals.length) ans[n] = vals.join(', ');
+    });
+  }
+
+  window.aaNext = function() {
+    collect();
+    if (cur < total) {
+      document.getElementById('aa-s'+cur).classList.remove('aa-active');
+      cur++;
+      document.getElementById('aa-s'+cur).classList.add('aa-active');
+      ui(); window.scrollTo(0,0);
+    } else if (cur === total) {
+      document.getElementById('aa-s'+cur).classList.remove('aa-active');
+      cur = 7;
+      document.getElementById('aa-s7').classList.add('aa-active');
+      ui(); submit();
+    }
+  };
+
+  window.aaBack = function() {
+    if (cur > 1 && cur <= total) {
+      document.getElementById('aa-s'+cur).classList.remove('aa-active');
+      cur--;
+      document.getElementById('aa-s'+cur).classList.add('aa-active');
+      ui();
+    }
+  };
+
+  function score(v) {
+    if (!v) return 0;
+    var low = ['No','None','Minimal','Ad hoc','Low —','Not sure','Annual reviews','No formal'];
+    var mid = ['Partial','Mostly —','Basic','Some structure','Mixed','Informally','Basic tools','Somewhat'];
+    for (var i=0;i<low.length;i++) if (v.indexOf(low[i])===0) return 0;
+    for (var j=0;j<mid.length;j++) if (v.indexOf(mid[j])===0) return 1;
+    return 2;
+  }
+
+  var sections = [
+    { name:'Compliance & Legal',        keys:['c1','c2','c3'], desc:'Policies, classification, and compliance audits' },
+    { name:'Hiring & Onboarding',       keys:['h1','h2'],      desc:'Recruiting process and new hire experience'      },
+    { name:'Performance & Development', keys:['p1','p2'],      desc:'Feedback cycles and career growth clarity'       },
+    { name:'Culture & Engagement',      keys:['e1','e2'],      desc:'Team morale and intentional culture building'    },
+    { name:'HR Systems & Ops',          keys:['sy1'],          desc:'Tools and operational infrastructure'            },
+  ];
+
+  function priority(s, max) {
+    var r = s / max;
+    if (r < 0.5)  return { label:'High Priority',     cls:'aa-red'   };
+    if (r < 0.85) return { label:'Needs Attention',   cls:'aa-amber' };
+    return               { label:'Strong Foundation', cls:'aa-green' };
+  }
+
+  function submit() {
+    var report = sections.map(function(sec) {
+      var s = sec.keys.reduce(function(a,k){ return a + score(ans[k]); }, 0);
+      return Object.assign({}, sec, { score:s, p: priority(s, sec.keys.length*2) });
+    });
+    var challenges = ans['sy2'] || 'Not specified';
+    var pain = report.filter(function(r){ return r.score/(r.keys.length*2) < 0.5; }).map(function(r){ return r.name; });
+    var pts = pain.length === 0
+      ? 'Strong foundations across all areas. Focus on optimisation, scale planning, and advanced people strategy.'
+      : [
+          pain.indexOf('Compliance & Legal')>=0         ? '• Compliance: Walk through current policies, classification, and audit cadence.' : '',
+          pain.indexOf('Hiring & Onboarding')>=0        ? '• Hiring & Onboarding: Explore bottlenecks and what a scalable process looks like.' : '',
+          pain.indexOf('Performance & Development')>=0  ? '• Performance: How are conversations happening today? What would clearer expectations change?' : '',
+          pain.indexOf('Culture & Engagement')>=0       ? '• Culture: Explore values, leadership modeling, and current engagement signals.' : '',
+          pain.indexOf('HR Systems & Ops')>=0           ? '• HR Systems: Assess current tools and recommend a suitable HRIS.' : '',
+        ].filter(Boolean).join('\n');
+
+    var rows = report.map(function(r){
+      return r.name+': '+r.p.label+' ('+Math.round((r.score/(r.keys.length*2))*100)+'%)';
+    }).join('\n');
+
+    var msg = [
+      'NEW HR ASSESSMENT SUBMISSION','━━━━━━━━━━━━━━━━━━━━━━━━━━━','',
+      'PROSPECT DETAILS',
+      'Name:     '+(ans.name||'—'),'Company:  '+(ans.company||'—'),
+      'Email:    '+(ans.email||'—'),'Size:     '+(ans.size||'—'),
+      'Industry: '+(ans.industry||'—'),'Stage:    '+(ans.stage||'—'),'',
+      'HR READINESS SCORES','━━━━━━━━━━━━━━━━━━',rows,'',
+      'SELF-IDENTIFIED CHALLENGES',challenges,'',
+      'DISCOVERY CALL TALKING POINTS','━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',pts,'',
+      'Submitted via artisanhrconsultancy.com HR Assessment tool.',
+    ].join('\n');
+
+    emailjs.send('service_b1use9o','template_850pfxb',{
+      to_email:'jewel@artisanhrconsultancy.com',
+      company_name:ans.company||'New Lead', prospect_name:ans.name||'—',
+      prospect_email:ans.email||'—', company_size:ans.size||'—',
+      industry:ans.industry||'—', stage:ans.stage||'—', message:msg,
+    }).catch(function(e){ console.error('EmailJS:',e); }).finally(function(){ show(report,challenges); });
+  }
+
+  function show(report, challenges) {
+    var html = '';
+    report.forEach(function(r) {
+      var sample = r.keys.map(function(k){ return ans[k]||''; }).filter(Boolean)
+        .map(function(v){ return v.split('—')[0].split(' but')[0].trim(); }).join(' · ');
+      html += '<div class="aa-res-card">'
+        +'<div><h3>'+r.name+'</h3><p>'+(sample||r.desc)+'</p></div>'
+        +'<span class="aa-badge '+r.p.cls+'">'+r.p.label+'</span></div>';
+    });
+    document.getElementById('aa-cards').innerHTML = html;
+    if (challenges && challenges !== 'Not specified') {
+      document.getElementById('aa-challenges').innerHTML =
+        '<p class="aa-ch-label">Top challenges identified</p>'
+        +'<p class="aa-ch-text">'+challenges+'</p>'
+        +'<div class="aa-div"></div>';
+    }
+    document.getElementById('aa-sending').style.display = 'none';
+    document.getElementById('aa-results').style.display = 'block';
+  }
+
+  document.querySelectorAll('.aa-opt').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      var input = opt.querySelector('input');
+      if (input.type === 'radio') {
+        document.querySelectorAll('input[name="'+input.name+'"]')
+          .forEach(function(i){ i.closest('.aa-opt').classList.remove('aa-sel'); });
+        input.checked = true;
+        opt.classList.add('aa-sel');
+      } else {
+        input.checked = !input.checked;
+        opt.classList.toggle('aa-sel', input.checked);
+      }
+    });
+  });
+
+  ui();
+})();
+</script>
+</body>
+</html>
